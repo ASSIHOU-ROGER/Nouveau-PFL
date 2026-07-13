@@ -1,0 +1,6 @@
+{
+  "name": "DevCraft Portfolio",
+  "description": "An interactive, premium neo-brutalist developer portfolio for Roger ASSIHOU, showing featured projects, professional philosophies, client recommendations, and contact forms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

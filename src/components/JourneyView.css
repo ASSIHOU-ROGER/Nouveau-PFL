@@ -1,0 +1,266 @@
+.journey-map {
+  --bg-color: #e0e5ec;
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+  --text-dark: #2d3436;
+  --text-muted: #636e72;
+}
+
+:global(.dark) .journey-map {
+  --bg-color: #0b0f19;
+  --shadow-light: #1e293b;
+  --shadow-dark: #020617;
+  --text-dark: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+.journey-map .scroll-wrapper {
+  width: 100vw;
+  height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  background-color: var(--bg-color);
+  font-family: "Segoe UI", Roboto, Helvetica, sans-serif;
+  overscroll-behavior-x: none;
+}
+
+.journey-map .scroll-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-map .scroll-instruction {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  color: var(--text-muted);
+  z-index: 100;
+  animation: journeyBounce 2s infinite ease-in-out;
+  pointer-events: none;
+  background: var(--bg-color);
+  padding: 10px 20px;
+  border-radius: 20px;
+  box-shadow: 4px 4px 10px var(--shadow-dark),
+    -4px -4px 10px var(--shadow-light);
+}
+
+@keyframes journeyBounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -15px);
+  }
+}
+
+.journey-map .canvas {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2500px;
+  height: 1000px;
+  will-change: transform;
+}
+
+.journey-map .lines-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.journey-map .line-path {
+  stroke: var(--text-dark);
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* 3D Claymorphism Base */
+.journey-map .clay-element {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--bg-color);
+  box-shadow: 12px 12px 24px var(--shadow-dark),
+    -12px -12px 24px var(--shadow-light);
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* Connector Dots */
+.journey-map .connector-dot {
+  width: 20px;
+  height: 20px;
+  background: var(--text-dark);
+  border: 6px solid var(--bg-color);
+  border-radius: 50%;
+  box-shadow: 4px 4px 10px var(--shadow-dark),
+    -4px -4px 10px var(--shadow-light);
+  z-index: 3;
+}
+
+/* Plus Buttons */
+.journey-map .plus-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--text-dark);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.2),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid var(--bg-color);
+  z-index: 4;
+}
+
+.journey-map .plus-btn:hover {
+  background: #6f42c1;
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Cards */
+.journey-map .card {
+  width: 250px;
+  height: 250px;
+  border-radius: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.journey-map .card:hover {
+  transform: translate(-50%, -55%);
+  box-shadow: 18px 18px 36px var(--shadow-dark),
+    -18px -18px 36px var(--shadow-light);
+  z-index: 10;
+}
+
+.journey-map .card-video-wrap {
+  position: relative;
+  height: 190px;
+  width: 100%;
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.journey-map .thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.journey-map .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0.85;
+  mix-blend-mode: hard-light;
+}
+
+/* Card Content Inner */
+.journey-map .header-badges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.journey-map .badge-group {
+  display: flex;
+  gap: 8px;
+}
+
+.journey-map .badge {
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.3),
+    3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.journey-map .badge.icon {
+  padding: 6px 10px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+}
+
+.journey-map .title {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-weight: 800;
+  font-size: 18px;
+  z-index: 3;
+  text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.5px;
+  padding: 0 10px;
+}
+
+.journey-map .card-stats {
+  height: 60px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-color);
+  border-radius: 0 0 28px 28px;
+  box-shadow: inset 0px 4px 6px rgba(0, 0, 0, 0.03);
+}
+
+.journey-map .card-details {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  background: var(--bg-color);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 20px;
+  box-shadow: 12px 12px 24px var(--shadow-dark),
+    -12px -12px 24px var(--shadow-light);
+  color: var(--text-muted);
+  font-size: 13px;
+  z-index: 100;
+  pointer-events: none;
+}
